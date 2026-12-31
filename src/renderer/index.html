@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https:; font-src 'self' data:"
+    />
+    <title></title>
+  </head>
+  <body>
+    <div id="banner" hidden></div>
+    <div id="body">
+      <aside id="side" hidden></aside>
+      <div id="content">
+        <div id="find" hidden></div>
+        <main id="scroll">
+          <div id="editor"></div>
+        </main>
+        <div id="statusbar" hidden>
+          <span id="mode"></span>
+          <span id="status"></span>
+        </div>
+      </div>
+    </div>
+    <div id="settings" hidden></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

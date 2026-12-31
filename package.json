@@ -1,0 +1,78 @@
+{
+  "name": "mingo",
+  "productName": "Mingo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small Markdown editor for macOS",
+  "license": "MIT",
+  "author": "kei331",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kei331/mingo.git"
+  },
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite build && electron .",
+    "roundtrip": "electron-vite build && electron . --roundtrip",
+    "reset": "node scripts/reset-playground.mjs",
+    "selftest": "electron-vite build && electron . --selftest",
+    "shot": "electron-vite build && electron . --shot",
+    "check": "tsc --noEmit",
+    "dist": "electron-vite build && electron-builder --mac dir"
+  },
+  "build": {
+    "appId": "io.github.kei331.mingo",
+    "productName": "Mingo",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dir"
+      ],
+      "identity": "-",
+      "darkModeSupport": true,
+      "hardenedRuntime": false
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "md",
+          "markdown"
+        ],
+        "name": "Markdown",
+        "role": "Editor",
+        "rank": "Alternate",
+        "icon": "build/icon.icns"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6",
+    "@codemirror/lang-markdown": "^6",
+    "@codemirror/language": "^6",
+    "@codemirror/language-data": "^6",
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
+    "@fontsource/open-sans": "^5.3.1",
+    "@lezer/highlight": "^1",
+    "@milkdown/crepe": "^7",
+    "@milkdown/kit": "^7",
+    "@types/node": "^26.6.12",
+    "diff": "^8",
+    "electron": "latest",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "latest",
+    "mermaid": "^11",
+    "typescript": "^5",
+    "vite": "latest"
+  }
+}

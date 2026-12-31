@@ -1,0 +1,801 @@
+/* ---- 테마 ----
+   색은 모두 여기 변수로 둔다. 화면의 테마는 <html data-theme="light | dark | sepia"> 로 정한다 (main.ts).
+   "시스템 설정 따르기" 는 화면 쪽에서 light 나 dark 로 풀어서 넣는다. */
+:root {
+  /* 앱 화면(머리줄, 배너)과 구성도에 쓰는 시스템 글꼴 */
+  --ui: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+  /* 문서 본문 */
+  --font: 'Open Sans', 'Clear Sans', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'Lucida Console', Consolas, Courier, monospace;
+  /* 본문 글자 크기와 폭. 설정에서 바꾸면 main.ts 가 이 값을 덮어쓴다. */
+  --size: 16px;
+  --width: 860px;
+
+  color-scheme: light;
+  --bg: #fff;
+  --text: #333;
+  --muted: #777;
+  --line: #dfe2e5;
+  --rule: #eee;
+  --soft: #f8f8f8;
+  --accent: #4183c4;
+  /* 사이드바 바탕, 마우스를 올린 줄, 고른 줄 */
+  --panel: #fafafa;
+  --hover: #eef1f4;
+  --selected: #e3ecf6;
+  /* 입력란과 버튼 바탕 */
+  --field: #fff;
+  --code-bg: #f3f4f4;
+  --code-line: #e7eaed;
+  --hr: #e7e7e7;
+  /* 찾은 곳, 지금 결과 */
+  --hit: #fff2a8;
+  --hit-current: #ff9632;
+  /* 충돌 배너 */
+  --warn-bg: #fff8c5;
+  --warn-line: #e3c76a;
+  --warn-button: #c9a93f;
+  /* 모드 표시 */
+  --pill-bg: #ddf4ff;
+  --pill-text: #0550ae;
+  --error: #cf222e;
+  --error-bg: #fff5f5;
+  /* 소스 코드 모드: 커서 줄, 줄 번호, 원문 색 */
+  --active-line: #f3f4f6;
+  --gutter: #b4bac1;
+  --src-heading: #c9457e;
+  --src-code: #4a5fb5;
+  --src-url: #d2691e;
+  --src-quote: #6e7781;
+  /* 코드 블록 안의 코드 색 */
+  --tok-keyword: #a626a4;
+  --tok-string: #50a14f;
+  --tok-comment: #a0a1a7;
+  --tok-number: #986801;
+  --tok-type: #c18401;
+  --tok-function: #4078f2;
+  --tok-property: #e45649;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #22272e;
+  --text: #d0d7de;
+  --muted: #909dab;
+  --line: #444c56;
+  --rule: #373e47;
+  --soft: #2a3038;
+  --accent: #6cb6ff;
+  --panel: #1c2128;
+  --hover: #2d333b;
+  --selected: #2b3a4d;
+  --field: #2d333b;
+  --code-bg: #2d333b;
+  --code-line: #444c56;
+  --hr: #444c56;
+  --hit: #6b5a00;
+  --hit-current: #b3600a;
+  --warn-bg: #3a3000;
+  --warn-line: #6b5a00;
+  --warn-button: #8a7500;
+  --pill-bg: #1b3a5c;
+  --pill-text: #9ecbff;
+  --error: #ff7b72;
+  --error-bg: #3d1f1f;
+  --active-line: #2a3038;
+  --gutter: #636e7b;
+  --src-heading: #f47ab0;
+  --src-code: #8fa8ff;
+  --src-url: #f0a36b;
+  --src-quote: #909dab;
+  --tok-keyword: #d38aea;
+  --tok-string: #8ddb8c;
+  --tok-comment: #768390;
+  --tok-number: #e5b567;
+  --tok-type: #e5c07b;
+  --tok-function: #6cb6ff;
+  --tok-property: #ff938a;
+}
+:root[data-theme='sepia'] {
+  --bg: #f4ecd8;
+  --text: #3b2f1e;
+  --muted: #7d6a4f;
+  --line: #d9cdb0;
+  --rule: #e0d5b8;
+  --soft: #ece2c8;
+  --accent: #2f6f9f;
+  --panel: #eee4cb;
+  --hover: #e4d9bc;
+  --selected: #dccfae;
+  --field: #fbf5e6;
+  --code-bg: #eadfc4;
+  --code-line: #d9cdb0;
+  --hr: #d9cdb0;
+  --hit: #f7dc6f;
+  --hit-current: #f39c4a;
+  --warn-bg: #f7e7a6;
+  --warn-line: #d6bd5c;
+  --warn-button: #b89c3a;
+  --pill-bg: #dfe6d0;
+  --pill-text: #3d5a1e;
+  --error: #b3261e;
+  --error-bg: #f6ddd0;
+  --active-line: #ece2c8;
+  --gutter: #a8997a;
+  --src-quote: #7d6a4f;
+  --tok-comment: #9a8b6f;
+}
+@media (min-width: 1400px) {
+  :root {
+    --width: 1024px;
+  }
+}
+@media (min-width: 1800px) {
+  :root {
+    --width: 1200px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* body 와 구성도 상자(.preview)의 글꼴·줄 간격은 반드시 같아야 한다 (mermaid.ts 설명 참고). */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 모드와 저장 상태: 본문 오른쪽 아래에 작게 띄운다. 보여줄 것이 없으면 숨긴다. */
+#statusbar {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  font-size: 12px;
+  pointer-events: none;
+}
+#statusbar[hidden] {
+  display: none;
+}
+#status {
+  color: var(--muted);
+}
+#status:empty {
+  display: none;
+}
+
+#body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+#content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#scroll {
+  flex: 1;
+  overflow: auto;
+}
+
+/* ---- 사이드바 ---- */
+#side {
+  width: 260px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+  user-select: none;
+}
+#side[hidden] {
+  display: none;
+}
+.side-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+.side-tabs button {
+  flex: 1;
+  font: inherit;
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.side-tabs button.on {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+.side-body {
+  flex: 1;
+  overflow: auto;
+  padding-bottom: 12px;
+}
+.side-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+.side-folder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.side-head button {
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--field);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.side-note {
+  margin: 8px 12px;
+  color: var(--muted);
+}
+.side-row {
+  display: flex;
+  align-items: center;
+  padding: 3px 10px 3px 0;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.side-row:hover {
+  background: var(--hover);
+}
+.side-row.current {
+  background: var(--selected);
+  font-weight: 600;
+}
+.side-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.side-row.dir::before,
+.side-row.file::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.side-row.dir::before {
+  content: '▸';
+}
+.side-row.dir.open::before {
+  content: '▾';
+}
+.side-row.heading {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.side-row.heading.current {
+  background: none;
+  color: var(--accent);
+}
+
+/* ---- 찾기·바꾸기 ---- */
+#find {
+  position: absolute;
+  top: 8px;
+  right: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  font-size: 13px;
+}
+#find[hidden] {
+  display: none;
+}
+.find-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.find-row[hidden] {
+  display: none;
+}
+.find-row input {
+  width: 220px;
+  font: inherit;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--field);
+  outline: none;
+}
+.find-row input:focus {
+  border-color: var(--accent);
+}
+.find-row button {
+  font: inherit;
+  min-width: 26px;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.find-row button:hover {
+  background: var(--hover);
+}
+.find-row .find-case.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.find-count {
+  min-width: 64px;
+  text-align: center;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.find-count.none {
+  color: var(--error);
+}
+/* 찾은 곳 표시. 평소 화면은 ::highlight, 소스 코드 모드는 .find-* 를 쓴다. */
+::highlight(find-hit) {
+  background-color: var(--hit);
+}
+::highlight(find-current) {
+  background-color: var(--hit-current);
+}
+.find-hit {
+  background-color: var(--hit);
+}
+.find-current {
+  background-color: var(--hit-current);
+}
+#editor {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 30px 30px 100px;
+}
+
+/* ---- 구성도 ---- */
+.wysiwyg .milkdown .preview {
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  /* 편집기의 줄바꿈 규칙(overflow-wrap: anywhere 등)이 구성도 안으로 상속되면
+     mermaid 가 잰 상자 크기와 실제 글자 배치가 달라져 글자가 잘리고 겹친다. */
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: normal;
+  tab-size: 8;
+  text-indent: 0;
+  font-weight: 400;
+  font-style: normal;
+  text-align: center;
+  padding: 12px 0;
+  color: var(--muted);
+}
+.wysiwyg .milkdown .preview svg {
+  max-width: 100%;
+  height: auto;
+}
+.mermaid-error {
+  text-align: left;
+  white-space: pre-wrap;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--error);
+  background: var(--error-bg);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+/* ---- 소스 코드 모드 ---- */
+/* 본문은 읽기 편한 글꼴 그대로, 코드만 고정폭. 색은 sourceEditor.ts 에서 정한다. */
+.source-editor .cm-editor {
+  outline: none;
+}
+.source-editor .cm-scroller {
+  font-family: var(--font);
+  font-size: var(--size);
+  line-height: 1.6;
+  overflow: visible;
+}
+.source-editor .cm-content {
+  padding: 0;
+  caret-color: var(--text);
+}
+.source-editor .cm-line {
+  padding: 0 6px;
+}
+.source-editor .cm-gutters {
+  background: transparent;
+  border: none;
+  color: var(--gutter);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding-right: 14px;
+}
+.source-editor .cm-activeLine {
+  background: var(--active-line);
+}
+.source-editor .cm-lineNumbers .cm-gutterElement {
+  color: transparent;
+}
+.source-editor .cm-lineNumbers .md-ln-show,
+.source-editor .cm-lineNumbers .cm-activeLineGutter {
+  color: var(--gutter);
+}
+.source-editor .cm-activeLineGutter {
+  background: var(--active-line);
+}
+
+#mode {
+  color: var(--pill-text);
+  font-weight: 600;
+}
+#mode:empty {
+  display: none;
+}
+
+/* ---- 평소 화면 (WYSIWYG) ---- */
+/* Crepe 기본 모양을 덮어쓴다. */
+.wysiwyg .milkdown {
+  --crepe-font-default: var(--font);
+  --crepe-font-title: var(--font);
+  --crepe-font-code: var(--mono);
+  --crepe-base-font-size: var(--size);
+  --crepe-color-background: var(--bg);
+  --crepe-color-on-background: var(--text);
+  --crepe-color-surface: var(--soft);
+  --crepe-color-surface-low: var(--hover);
+  --crepe-color-on-surface: var(--text);
+  --crepe-color-on-surface-variant: var(--muted);
+  --crepe-color-outline: var(--gutter);
+  --crepe-color-primary: var(--text);
+  --crepe-color-secondary: var(--line);
+  --crepe-color-on-secondary: var(--text);
+  --crepe-color-inverse: var(--soft);
+  --crepe-color-on-inverse: var(--text);
+  --crepe-color-inline-code: var(--text);
+  --crepe-color-error: var(--error);
+  --crepe-color-hover: var(--hover);
+  --crepe-color-selected: var(--selected);
+  --crepe-color-inline-area: var(--line);
+}
+.wysiwyg .milkdown .ProseMirror {
+  padding: 0;
+  line-height: 1.6;
+}
+.wysiwyg .milkdown .ProseMirror p {
+  font-size: 1em;
+  line-height: 1.6;
+  padding: 0;
+  margin: 0.8em 0;
+}
+.wysiwyg .milkdown .ProseMirror h1,
+.wysiwyg .milkdown .ProseMirror h2,
+.wysiwyg .milkdown .ProseMirror h3,
+.wysiwyg .milkdown .ProseMirror h4,
+.wysiwyg .milkdown .ProseMirror h5,
+.wysiwyg .milkdown .ProseMirror h6 {
+  font-weight: bold;
+  line-height: 1.4;
+  margin: 1rem 0;
+  padding: 0;
+}
+.wysiwyg .milkdown .ProseMirror h1 {
+  font-size: 2.25em;
+  line-height: 1.2;
+  border-bottom: 1px solid var(--rule);
+}
+.wysiwyg .milkdown .ProseMirror h2 {
+  font-size: 1.75em;
+  line-height: 1.225;
+  border-bottom: 1px solid var(--rule);
+}
+.wysiwyg .milkdown .ProseMirror h3 {
+  font-size: 1.5em;
+  line-height: 1.43;
+}
+.wysiwyg .milkdown .ProseMirror h4 {
+  font-size: 1.25em;
+}
+.wysiwyg .milkdown .ProseMirror h5,
+.wysiwyg .milkdown .ProseMirror h6 {
+  font-size: 1em;
+}
+.wysiwyg .milkdown .ProseMirror h6 {
+  color: var(--muted);
+}
+.wysiwyg .milkdown .ProseMirror a {
+  color: var(--accent);
+}
+.wysiwyg .milkdown .ProseMirror :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: inherit;
+  background: var(--code-bg);
+  border: 1px solid var(--code-line);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.wysiwyg .milkdown .ProseMirror blockquote {
+  border-left: 4px solid var(--line);
+  padding: 0 15px;
+  margin: 0.8em 0;
+  color: var(--muted);
+}
+.wysiwyg .milkdown .ProseMirror hr {
+  height: 2px;
+  margin: 16px 0;
+  padding: 0;
+  border: 0;
+  background: var(--hr);
+}
+.wysiwyg .milkdown .ProseMirror ul,
+.wysiwyg .milkdown .ProseMirror ol {
+  margin: 0.8em 0;
+  padding: 0;
+}
+.wysiwyg .milkdown .ProseMirror li ul,
+.wysiwyg .milkdown .ProseMirror li ol,
+.wysiwyg .milkdown .ProseMirror li p {
+  margin: 0;
+}
+.wysiwyg .milkdown .milkdown-list-item-block li {
+  gap: 6px;
+}
+.wysiwyg .milkdown .milkdown-list-item-block li .label-wrapper,
+.wysiwyg .milkdown .milkdown-list-item-block li .label-wrapper .label {
+  height: 1.6em;
+  padding: 0;
+  line-height: 1.6;
+  color: var(--text);
+}
+.wysiwyg .milkdown .milkdown-list-item-block li .label-wrapper svg {
+  fill: var(--text);
+}
+/* 목록 항목 사이 간격 */
+.wysiwyg .milkdown .ProseMirror li p {
+  margin: 0.25rem 0;
+}
+.wysiwyg .milkdown .milkdown-list-item-block li .label-wrapper {
+  margin-top: 0.25rem;
+}
+/* 목록 점: 1단계는 채운 원, 2단계는 빈 원, 3단계부터는 네모. */
+.wysiwyg .milkdown .milkdown-list-item-block .label.bullet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wysiwyg .milkdown .milkdown-list-item-block .label.bullet svg {
+  display: none;
+}
+.wysiwyg .milkdown .milkdown-list-item-block .label.bullet::before {
+  content: '';
+  box-sizing: border-box;
+  width: 0.36em;
+  height: 0.36em;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  background: var(--text);
+}
+.wysiwyg .milkdown .milkdown-list-item-block .milkdown-list-item-block .label.bullet::before {
+  background: transparent;
+}
+.wysiwyg
+  .milkdown
+  .milkdown-list-item-block
+  .milkdown-list-item-block
+  .milkdown-list-item-block
+  .label.bullet::before {
+  border-radius: 0;
+  background: var(--text);
+}
+.wysiwyg .milkdown .milkdown-table-block {
+  margin: 0.8em 0;
+}
+.wysiwyg .milkdown .milkdown-table-block th,
+.wysiwyg .milkdown .milkdown-table-block td {
+  border: 1px solid var(--line);
+  padding: 6px 13px;
+}
+.wysiwyg .milkdown .milkdown-table-block td {
+  background: var(--bg);
+  /* 칸보다 긴 코드나 경로는 옆 칸으로 넘치지 않고 칸 안에서 줄을 바꾼다. */
+  overflow-wrap: anywhere;
+}
+.wysiwyg .milkdown .milkdown-table-block td code,
+.wysiwyg .milkdown .milkdown-table-block th code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* 제목 줄이 첫째 줄이므로, 내용 줄 기준 짝수 줄은 셋째·다섯째… 줄이다. */
+.wysiwyg .milkdown .milkdown-table-block th,
+.wysiwyg .milkdown .milkdown-table-block tr:nth-child(2n + 3) td {
+  background: var(--soft);
+}
+.wysiwyg .milkdown .milkdown-table-block th,
+.wysiwyg .milkdown .milkdown-table-block th p {
+  font-weight: bold;
+}
+.wysiwyg .milkdown .milkdown-table-block td p,
+.wysiwyg .milkdown .milkdown-table-block th p {
+  margin: 0;
+}
+.wysiwyg .milkdown .milkdown-code-block {
+  margin: 15px 0;
+  padding: 8px 10px 6px;
+  border: 1px solid var(--code-line);
+  border-radius: 3px;
+}
+
+/* ---- 배너 ---- */
+#banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--warn-bg);
+  border-bottom: 1px solid var(--warn-line);
+  font-size: 13px;
+}
+#banner[hidden] {
+  display: none;
+}
+#banner .text {
+  flex: 1;
+}
+#banner button {
+  font: inherit;
+  padding: 3px 10px;
+  border: 1px solid var(--warn-button);
+  border-radius: 6px;
+  background: var(--field);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* 버튼과 입력란의 글자색은 브라우저 기본값(검정)이 아니라 테마를 따른다. */
+button,
+input,
+select {
+  color: inherit;
+}
+
+/* 커서와 선택 영역. CodeMirror 의 밝은 기본색은 어두운 테마에서 보이지 않는다. */
+.wysiwyg .milkdown .ProseMirror {
+  caret-color: var(--text);
+}
+#editor .cm-cursor {
+  border-left-color: var(--text) !important;
+}
+#editor .cm-selectionBackground {
+  background: var(--selected) !important;
+}
+#editor ::selection {
+  background: var(--selected);
+}
+.wysiwyg .milkdown .milkdown-code-block .cm-gutters {
+  color: var(--gutter);
+}
+
+/* ---- 설정 화면 ---- */
+#settings {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 90px;
+  background: rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+}
+#settings[hidden] {
+  display: none;
+}
+.settings-card {
+  width: 420px;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.settings-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.settings-head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+}
+.settings-close {
+  font: inherit;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+}
+.settings-close:hover {
+  background: var(--hover);
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.settings-label {
+  width: 110px;
+  flex: none;
+}
+.settings-row select,
+.settings-row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+}
+.settings-row select {
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--field);
+}
+.settings-row input[type='range'] {
+  accent-color: var(--accent);
+}
+.settings-value {
+  width: 40px;
+  flex: none;
+  text-align: right;
+  color: var(--muted);
+}
+.settings-reset {
+  margin-top: 10px;
+  font: inherit;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--field);
+  cursor: pointer;
+}

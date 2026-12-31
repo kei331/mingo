@@ -1,0 +1,14 @@
+node_modules/
+out/
+dist/
+# 개인 문서 복사본과 시험 결과는 저장소에 넣지 않는다
+fixtures/
+playground/
+reports/
+.DS_Store
+
+# 아키텍처 문서 (저장소에 넣지 않는다)
+docs/
+
+# 아이콘을 만들 때 나오는 중간 결과물
+build/icon.png
